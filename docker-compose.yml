@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: intellihire_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-intellihire}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-intellihire}
+    ports:
+      - "5432:5432"
+    volumes:
+      - intellihire_pgdata:/var/lib/postgresql/data
+
+volumes:
+  intellihire_pgdata:
